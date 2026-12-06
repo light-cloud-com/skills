@@ -1,6 +1,6 @@
 ---
 name: light-cloud-deploy
-description: Deploy a website, web app or API to Light Cloud and manage it afterwards (status, logs, environment variables, rollbacks, visitor passwords). Use when the user asks to build and put a site online, deploy, host or ship a project, change a live site, or check how their Light Cloud apps are doing. Works with the Light Cloud connector (remote MCP server), the local Light Cloud MCP server, or the `lc` CLI.
+description: Deploy a website, web app or API to Light Cloud and manage it afterwards (status, logs, environment variables, rollbacks, visitor passwords). Use when the user asks to build and put a site online, deploy, host or ship a project, change a live site, or check how their Light Cloud apps are doing. Works with the Light Cloud connector (this plugin's MCP server) or the `lc` CLI.
 ---
 
 # Deploy to Light Cloud
@@ -10,10 +10,9 @@ Light Cloud hosts static sites, server-rendered apps, APIs and databases. It rea
 ## Pick the tools
 
 1. **Light Cloud connector** (this plugin's MCP server, or the Light Cloud connector on claude.ai): tools such as `get-workspace-overview`, `create-repository`, `commit-files`. It has no access to local files, so code goes into a git repository and every push deploys it.
-2. **Local Light Cloud MCP server** (`npx @light-cloud/mcp-server`): tools such as `connect`, `upload-and-deploy`, `detect-local-framework`. It can deploy the folder on this machine.
-3. **Neither**: the CLI, `npx @light-cloud/cli <command>` (or `lc <command>` if installed). Add `--json` to read the output and `--yes` to skip prompts.
+2. **No connector**: the CLI, `npx @light-cloud/cli <command>` (or `lc <command>` if installed). Add `--json` to read the output and `--yes` to skip prompts.
 
-If both servers are connected, use the local one for a folder on this machine and the connector for everything else. Don't send the user to the web console for anything these tools can do.
+Don't send the user to the web console for anything these tools can do.
 
 ## 1. Start of every task
 
@@ -22,7 +21,7 @@ If both servers are connected, use the local one for a folder on this machine an
 
 Not signed in:
 - Connector: the sign-in happens when the connector is connected. On claude.ai, connect Light Cloud from the plugin's Connectors tab; in Claude Code, run `/mcp`, pick `light-cloud` and sign in. The sign-in page creates an account if the user has none (Continue with Google or GitHub, Free plan, no card).
-- Local server: ask for the user's email, call `connect`, and poll `connect-status` until it is approved. CLI: `lc login --device --email <email>`. Both print an 8-character code the user types at `console.light-cloud.com/device` on any device. A new email gets a Free account with no card and no password.
+- CLI: `lc login --device --email <email>`. It prints an 8-character code the user types at `console.light-cloud.com/device` on any device. A new email gets a Free account with no card and no password.
 
 Never ask for a password.
 
@@ -47,8 +46,7 @@ If step 1 finds no ready account, the tool says what the user must do (`connect-
 
 ### A folder on this machine (Claude Code)
 
-- Local server: `detect-local-framework`, then `upload-and-deploy`, then `wait-for-deployment`.
-- Connector only: if the folder is already pushed (`git remote -v` shows GitHub, GitLab or Bitbucket), use `create-application` with that repository. Otherwise tell the user the code will go into a new private repository in their account, and use `create-repository` with the source files. Leave out `node_modules`, build output, `.git`, `.env` and any file holding secrets. A folder over 1000 files or 10 MB: zip the source, `request-upload-url`, PUT the zip to its `uploadUrl` with `Content-Type: application/zip` (up to 32 MB), `complete-upload`, then `create-application-from-upload`.
+- Connector: if the folder is already pushed (`git remote -v` shows GitHub, GitLab or Bitbucket), use `create-application` with that repository. Otherwise tell the user the code will go into a new private repository in their account, and use `create-repository` with the source files. Leave out `node_modules`, build output, `.git`, `.env` and any file holding secrets. A folder over 1000 files or 10 MB: zip the source, `request-upload-url`, PUT the zip to its `uploadUrl` with `Content-Type: application/zip` (up to 32 MB), `complete-upload`, then `create-application-from-upload`.
 - CLI: `lc init` (link or create the app), then `lc deploy`.
 
 A server must listen on the `PORT` environment variable. Detection covers the common frameworks (Next.js, Nuxt, SvelteKit, Astro, React, Vue, Angular, Django, FastAPI, Flask, Rails, Laravel, Express, NestJS, Go, .NET, Spring Boot and more) and any project with a `Dockerfile`: https://docs.light-cloud.com/platform/frameworks

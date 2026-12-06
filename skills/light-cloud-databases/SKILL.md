@@ -21,7 +21,6 @@ A new app that needs a database from the start (WordPress, a SaaS starter): `sea
 The app reads the connection string from an environment variable, usually `DATABASE_URL`. Write the code to read it from the environment, never inline.
 
 - **Connector** (remote server): it never returns a connection string, so no password passes through the chat. Ask the user to copy it in the console, on the database's page under Credentials (pick the variant for their stack: Node.js, Python / psql or Prisma), and paste it as `DATABASE_URL` in the app's environment variables there. Don't ask them to paste it into the chat. When they say it is saved, redeploy with `deploy-environment`.
-- **Local server**: `get-database-connection-string`, then `set-environment-variables` with it as `DATABASE_URL`, then `deploy-environment`. Don't print the value.
 - **CLI**: `lc db url`, then `lc env vars set DATABASE_URL=... --redeploy`.
 
 ## Environment variables
@@ -45,5 +44,5 @@ Answer with what the rows say, in plain words or a small table; don't paste raw 
 
 - `update-database`: name, tier, region, storage, high availability. A tier or storage change can take a few minutes.
 - `move-database`: into a folder.
-- `rotate-database-password`: apps using the old password lose access until `DATABASE_URL` is updated (connector: the user copies the new string in the console; local server: `get-database-connection-string` again). Say so before rotating.
+- `rotate-database-password`: apps using the old password lose access until `DATABASE_URL` is updated (the user copies the new string in the console). Say so before rotating.
 - `delete-database`: deletes the database and all its data, with no undo. Name the database and get a clear yes first.
