@@ -14,8 +14,6 @@ Start as every Light Cloud task does: `whoami` for the workspace (`organisation_
 
 Databases come with the paid plans; Free has none. A refusal names the plan that includes one and its price: tell the user both and get a yes before `choose-plan`.
 
-A new app that needs a database from the start (WordPress, a SaaS starter): `search-templates` with `runs: "database"` finds templates that create the database and connect it for you.
-
 ## Connect it to an app
 
 The app reads the connection string from an environment variable, usually `DATABASE_URL`. Write the code to read it from the environment, never inline.

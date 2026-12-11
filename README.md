@@ -2,11 +2,11 @@
 
 Deploy websites, web apps and APIs to [Light Cloud](https://light-cloud.com) from a conversation, and run them afterwards. Claude writes the code into a repository in your own GitHub, GitLab or Bitbucket account, Light Cloud builds it and gives back a live `light-cloud.io` URL, and every later change is a commit that redeploys. The plugin also covers databases, environment variables, logs, rollbacks, visitor passwords and custom domains.
 
-It contains three skills and the Light Cloud connector (`https://mcp.light-cloud.com/mcp`, the same server as the Light Cloud connector in Claude's directory, so you get one set of tools if you have both).
+It contains three skills and the Light Cloud connector (`https://mcp.light-cloud.com/mcp`).
 
 | Skill | What it does |
 |---|---|
-| [light-cloud-deploy](skills/light-cloud-deploy/SKILL.md) | Builds and deploys a site or app (new code, an existing repository, a folder in Claude Code, or a template), hands over the URL, fixes failed builds, and manages the app afterwards |
+| [light-cloud-deploy](skills/light-cloud-deploy/SKILL.md) | Builds and deploys a site or app (new code, an existing repository, or a folder in Claude Code), hands over the URL, fixes failed builds, and manages the app afterwards |
 | [light-cloud-databases](skills/light-cloud-databases/SKILL.md) | Creates PostgreSQL or MySQL databases, connects them to an app, shows tables, runs read-only queries and, after you agree, changes |
 | [light-cloud-domains](skills/light-cloud-domains/SKILL.md) | Puts an app on your own domain: the DNS records to add or delete, verification, and certificate retries |
 

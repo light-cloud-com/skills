@@ -51,10 +51,6 @@ A folder over 1000 files or 10 MB goes to Light Cloud as a zip instead, through 
 
 A server must listen on the `PORT` environment variable. Detection covers the common frameworks (Next.js, Nuxt, SvelteKit, Astro, React, Vue, Angular, Django, FastAPI, Flask, Rails, Laravel, Express, NestJS, Go, .NET, Spring Boot and more) and any project with a `Dockerfile`.
 
-### A ready-made site
-
-`search-templates`, offer two or three matches with their demo links, `get-template` for the one picked, ask only what its customize hints and required variables need, then `deploy-template` and `wait-for-deployment` with the `template_deploy_id` it returned.
-
 ## 3. Hand over
 
 Give the live URL, the visitor password if one was set, and the repository link if you created one. Nothing else is needed.
