@@ -5,22 +5,22 @@ description: Deploy a website, web app or API to Light Cloud and manage it after
 
 # Deploy to Light Cloud
 
-Light Cloud hosts static sites, server-rendered apps, APIs and databases. It reads the code, picks the build, and gives back a live `*.light-cloud.io` URL. Static builds go to a CDN; everything else runs as a container that scales to zero when idle.
+Light Cloud hosts static sites, server-rendered apps, APIs and databases. It reads the code, picks the build, and gives back a live address. Static builds go to a CDN; everything else runs as a container that scales to zero when idle.
 
 ## The tools
 
-Everything goes through the **Light Cloud connector** (this plugin's MCP server, or the Light Cloud connector on claude.ai): tools such as `get-workspace-overview`, `create-repository`, `commit-files`. It has no access to local files, so code goes into a git repository and every push deploys it.
+Everything goes through the **Light Cloud connector** (this plugin's MCP server): tools such as `get-workspace-overview`, `create-repository`, `commit-files`. It has no access to local files, so code goes into a git repository and every push deploys it.
 
-If those tools are missing, the connector is not connected: tell the user how to connect it (section 1). Don't install or run anything else in its place.
+If those tools are missing, the connector is not connected: tell the user how to connect it (section 1) and wait. Don't look for another route.
 
 Don't send the user to the web console for anything these tools can do.
 
 ## 1. Start of every task
 
 1. `whoami`: the user's workspaces. Their ids are the `organisation_id` every other tool takes. One workspace: use it. Several: ask which one, by name. Never ask the user for an id.
-2. `get-workspace-overview`: every folder, app (status, live URL, custom domain, repository, branch) and database, and the connected GitHub, GitLab and Bitbucket accounts. Answer from it instead of asking the user what they have.
+2. `get-workspace-overview`: every folder, app (status, live address, custom domain, repository, branch) and database, and the connected GitHub, GitLab and Bitbucket accounts. Answer from it instead of asking the user what they have.
 
-Not signed in: the sign-in happens when the connector is connected. On claude.ai, connect Light Cloud from the plugin's Connectors tab; in Claude Code, run `/mcp`, pick `light-cloud` and sign in. The sign-in page creates an account if the user has none (Continue with Google or GitHub, Free plan, no card).
+Not signed in: the sign-in happens when the connector is connected. In Claude's apps, connect Light Cloud from the plugin's Connectors tab; in Claude Code, pick the Light Cloud server in the list of MCP servers and sign in. The sign-in page creates an account if the user has none (Continue with Google or GitHub, Free plan, no card).
 
 Never ask for a password or an API key.
 
@@ -32,32 +32,32 @@ Ask only what the tools can't tell you, in one message: which workspace (only if
 
 1. `get-git-connections`: is a GitHub, GitLab or Bitbucket account ready?
 2. `create-repository` with the files. Private unless the user asked for a public repository.
-3. `create-application` with the repository URL it returned, branch `main`, `auto_deploy_on_push: true`, `deployment_type` `static` or `container` (framework `html` for plain pages).
-4. `wait-for-deployment`. It returns the live URL when the build finishes; if it comes back with status `building`, call it again.
+3. `create-application` with the repository address it returned, branch `main`, `auto_deploy_on_push: true`, `deployment_type` `static` or `container` (framework `html` for plain pages).
+4. `wait-for-deployment`. It returns the live address when the build finishes; if it comes back with status `building`, call it again.
 
 Changes later: `commit-files` on the same repository (provider, owner, repo from the overview). The push redeploys; confirm with `wait-for-deployment`.
 
-If step 1 finds no ready account, the tool says what the user must do (`connect-github-account`, `get-github-install-url`, or `connect-git-provider` for GitLab and Bitbucket). Give them the link in plain words, wait until they say it is done, check again, and continue where you stopped.
+If step 1 finds no ready account, the tool says what the user must do and which tool gives the link (`connect-github-account` for GitHub, `connect-git-provider` for GitLab and Bitbucket). Give them the link in plain words, wait until they say it is done, check again, and continue where you stopped.
 
 ### A repository the user already has
 
-`create-application` with its URL and branch (`detect-framework` reads the branch first if you need the framework), then `wait-for-deployment`.
+`create-application` with its address and branch (`detect-framework` reads the branch first if you need the framework), then `wait-for-deployment`.
 
 ### A folder on this machine (Claude Code)
 
-If the folder is already pushed (`git remote -v` shows GitHub, GitLab or Bitbucket), use `create-application` with that repository. Otherwise tell the user the code will go into a new private repository in their account, and use `create-repository` with the source files. Leave out `node_modules`, build output, `.git`, `.env` and any file holding secrets.
+If the folder is already pushed to GitHub, GitLab or Bitbucket (it has a remote there), use `create-application` with that repository. Otherwise tell the user the code will go into a new private repository in their account, and use `create-repository` with the source files. Leave out dependencies, build output, version-control data and every file holding secrets, environment files included.
 
-A folder over 1000 files or 10 MB goes to Light Cloud as a zip instead, through the connector's upload tools (`request-upload-url`, `complete-upload`, `create-application-from-upload`). Tell the user first that the source will be uploaded to Light Cloud and get a yes; leave the same files out of the zip.
+A folder over 1000 files or 10 MB goes to Light Cloud as one archive instead, through the connector's upload tools. Tell the user first that the source will be uploaded to Light Cloud and get a yes; leave the same files out of the archive.
 
-A server must listen on the `PORT` environment variable. Detection covers the common frameworks (Next.js, Nuxt, SvelteKit, Astro, React, Vue, Angular, Django, FastAPI, Flask, Rails, Laravel, Express, NestJS, Go, .NET, Spring Boot and more) and any project with a `Dockerfile`.
+A server must listen on the `PORT` environment variable. Detection covers the common frameworks (Next, Nuxt, SvelteKit, Astro, React, Vue, Angular, Django, FastAPI, Flask, Rails, Laravel, Express, NestJS, Go, dotnet, Spring Boot and more) and any project with a `Dockerfile`.
 
 ## 3. Hand over
 
-Give the live URL, the visitor password if one was set, and the repository link if you created one. Nothing else is needed.
+Give the live address, the visitor password if one was set, and the repository link if you created one. Nothing else is needed.
 
 ## 4. If the build fails
 
-Read why: `get-deployment` and `get-build-logs`. Fix the cause in the code (missing start script, wrong port, missing dependency), commit the fix with `commit-files` (or upload again), and wait again. Don't change build settings to hide an error.
+Read why: `get-deployment` and `get-build-logs`. Fix the cause in the code (missing start script, wrong port, missing dependency), commit the fix with `commit-files` (or upload again), and wait again. Don't change the build configuration to hide an error.
 
 ## After the deploy
 
