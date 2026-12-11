@@ -35,8 +35,7 @@ The plugin is Markdown skills plus one MCP server address. It runs no code of it
 
 - **Light Cloud connector** at `mcp.light-cloud.com`. Claude's tool calls go there, and the server carries them out on your Light Cloud account through `api.light-cloud.com`. They contain what the task needs: the files of a site Claude writes, file changes to commit, environment variable values you give it, SQL to run, a domain name. The server sees only those tool calls, not your conversation, and keeps nothing between requests.
 - **Your git provider.** Files Claude writes go into a repository in your GitHub, GitLab or Bitbucket account (private unless you ask for a public one), through the connection your Light Cloud account has to that provider.
-- **Uploads, Claude Code only.** For a folder on your machine that is too large for one commit, Claude may zip the source and upload it to `api.light-cloud.com`. It leaves out `node_modules`, build output and `.env` files.
-- **Without the connector**, the deploy skill can use Light Cloud's command-line tool (`@light-cloud/cli`) from npm. It talks to the same API.
+- **Uploads, Claude Code only.** For a folder on your machine that is too large for one commit, Claude asks first, then zips the source and uploads it to `api.light-cloud.com`. It leaves out `node_modules`, build output and `.env` files.
 
 Database connection strings and API keys never pass through the connector: you copy a connection string in the Light Cloud console. To end access, disconnect the connector in Claude, or in the Light Cloud console under **Settings → Security → Connected devices**. **Settings → Security → Agents & CLI** turns off agent access for your account, or for groups of actions.
 
@@ -52,7 +51,7 @@ Light Cloud's [privacy policy](https://help.light-cloud.com/legal/privacy-policy
 
 ## Other agents
 
-Cursor, Codex and other agents that read `SKILL.md` can use the skills on their own. Copy the folders under `skills/` into the agent's skills folder (for Cursor, `.cursor/skills/` in the project; for Codex, `~/.codex/skills/`), and connect the Light Cloud connector (`https://mcp.light-cloud.com/mcp`) or use the `lc` CLI.
+Cursor, Codex and other agents that read `SKILL.md` can use the skills on their own. Copy the folders under `skills/` into the agent's skills folder (for Cursor, `.cursor/skills/` in the project; for Codex, `~/.codex/skills/`), and connect the Light Cloud connector (`https://mcp.light-cloud.com/mcp`).
 
 ## License
 

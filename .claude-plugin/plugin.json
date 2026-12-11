@@ -1,7 +1,7 @@
 {
   "name": "light-cloud",
   "displayName": "Light Cloud",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Deploy websites, web apps and APIs to Light Cloud and run them from a conversation: new sites go into a repository in your GitHub, GitLab or Bitbucket account and deploy on every push. Also databases, environment variables, logs, rollbacks and custom domains.",
   "author": {
     "name": "Light Cloud",
